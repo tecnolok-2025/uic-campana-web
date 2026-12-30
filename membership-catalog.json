@@ -1,0 +1,97 @@
+{
+  "sectors": [
+    "Agropecuario",
+    "Industria y minería",
+    "Comercio",
+    "Construcción",
+    "Servicios",
+    "Banco / servicios financieros",
+    "Otro"
+  ],
+  "sizes": [
+    "Micro",
+    "Pequeña",
+    "Mediana Tramo 1",
+    "Mediana Tramo 2",
+    "Grande"
+  ],
+  "purposes": [
+    "Solicitud de alta como socio",
+    "Actualizar planilla técnica",
+    "Actualizar razón social / inscripción",
+    "Adherir al débito automático",
+    "Actualizar correo o datos de contacto",
+    "Consulta o reclamo"
+  ],
+  "areas": [
+    {
+      "id": "logistica",
+      "label": "Logística",
+      "subtitle": "Movilidad, almacenamiento y operaciones",
+      "items": [
+        "Servicios de transporte",
+        "Transporte marítimo y fluvial / embarcaciones",
+        "Picking y packaging",
+        "Almacenamiento y distribución",
+        "Operaciones portuarias",
+        "Alquiler de equipos de logística",
+        "Comercio exterior y despachos",
+        "Otra actividad"
+      ]
+    },
+    {
+      "id": "servicios",
+      "label": "Servicios",
+      "subtitle": "Soluciones profesionales, técnicas y empresariales",
+      "items": [
+        "Montaje mecánico",
+        "Montaje eléctrico",
+        "Instalación de telefonía",
+        "Instalaciones civiles",
+        "Servicios de ingeniería",
+        "Gerenciamiento de obras",
+        "Alquiler de máquinas",
+        "Alquiler de equipos",
+        "Calibración de equipos",
+        "Servicios informáticos",
+        "Servicios de consultoría",
+        "Servicios de topografía",
+        "Aislaciones",
+        "Fumigaciones",
+        "Andamios",
+        "Mantenimiento",
+        "Capacitación de personal",
+        "Préstamos y financiación",
+        "Seguros y ART",
+        "Inmobiliaria",
+        "Hostería",
+        "Reciclado de RSU",
+        "Reciclado industrial",
+        "Venta de materiales",
+        "Climatización",
+        "Oleohidráulica",
+        "Pinturas y recubrimientos",
+        "Otra actividad"
+      ]
+    },
+    {
+      "id": "fabricacion",
+      "label": "Fabricación",
+      "subtitle": "Producción industrial y transformación",
+      "items": [
+        "Fabricación de equipos",
+        "Construcciones metálicas",
+        "Mecanizado y metalmecánica",
+        "Astillero y fabricación de embarcaciones",
+        "Aserradero y productos de madera",
+        "Productos químicos",
+        "Pinturas y recubrimientos",
+        "Fabricación oleohidráulica",
+        "Materiales para la industria y la construcción",
+        "Transformación de materiales reciclados",
+        "Fabricación de componentes eléctricos y electrónicos",
+        "Otra actividad"
+      ]
+    }
+  ]
+}

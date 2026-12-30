@@ -4,16 +4,19 @@ import {fileURLToPath} from 'node:url';
 import {join,extname} from 'node:path';
 import {createGzip} from 'node:zlib';
 import {createInstagram} from './instagram.mjs';
+import {createContact,handleContact} from './contact.mjs';
 const root=fileURLToPath(new URL('.',import.meta.url));
 const publicDir=join(root,'public');
 if(!existsSync(join(publicDir,'assets','hero-v105-01.webp')))throw Error('Ejecute npm run build antes de iniciar.');
 const ig=createInstagram();
+const contact=createContact();
 const mime={'.html':'text/html; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.pdf':'application/pdf'};
 const app=createServer(async(req,res)=>{
  let path;try{path=new URL(req.url,'http://localhost').pathname}catch{res.writeHead(400);res.end();return}
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
+ if(await handleContact(req,res,path,contact))return;
  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'});res.end();return}
- if(path==='/healthz'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end(req.method==='HEAD'?'':'ok · UIC Web V0.2.2');return}
+ if(path==='/healthz'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end(req.method==='HEAD'?'':'ok · UIC Web V0.2.3');return}
  if(path==='/api/instagram'){
   const data=await ig.get();res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(req.method==='HEAD'?'':JSON.stringify(data));return;
  }
@@ -41,5 +44,5 @@ const app=createServer(async(req,res)=>{
   const stream=createReadStream(file,options);stream.on('error',()=>res.destroy());if(gzip)stream.pipe(createGzip({level:3})).pipe(res);else stream.pipe(res);
  }catch{res.writeHead(404);res.end('No encontrado')}
 });
-app.listen(Number(process.env.PORT||3000),'0.0.0.0',()=>console.log('UIC Web V0.2.2 disponible'));
+app.listen(Number(process.env.PORT||3000),'0.0.0.0',()=>console.log('UIC Web V0.2.3 disponible'));
 const interval=setInterval(()=>void ig.get(),300000);interval.unref();

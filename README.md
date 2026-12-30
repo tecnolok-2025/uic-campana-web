@@ -1,11 +1,35 @@
-# Unión Industrial de Campana — UIC Web V0.2.2
-**Revisión de despliegue — 29 de diciembre de 2026**
+# Unión Industrial de Campana — UIC Web V0.2.3
+**Revisión de despliegue — 30 de diciembre de 2026**
 
-Esta revisión reemplaza V0.2.1. Contiene la web institucional, su archivo histórico (905 publicaciones), las imágenes y PDF locales, y UIC COM conectado a un servidor Node.js preparado para lectura de la cuenta oficial @uic_campana. No requiere bases de datos, Supabase, otro login OAuth ni realizar cargas manuales de Instagram. No incluye ninguna credencial.
+Esta revisión reemplaza V0.2.2. Contiene la web institucional, su archivo histórico (905 publicaciones), las imágenes y PDF locales, y UIC COM conectado a un servidor Node.js preparado para lectura de la cuenta oficial @uic_campana. No requiere bases de datos, Supabase, otro login OAuth ni realizar cargas manuales de Instagram. No incluye ninguna credencial.
 
-## 1. GitHub (código fuente)
 
-1. Descargar y descomprimir `UIC_Web_V0.2.2_GitHub_Render.zip`. No subir el ZIP entero.
+## Actualizar desde V0.2.2 con el parche (recomendado)
+
+**No crear otro repositorio ni otro Web Service.** La V0.2.2 ya está instalada. Descargar y extraer el parche V0.2.3; subir su contenido al mismo repositorio privado `tecnolok-2025/uic-campana-web`, rama `main`, conservando la estructura de carpetas. Incluye `index.html`, `server.mjs`, `contact.mjs`, `membership-catalog.json`, `package.json`, `README.md`, `.env.example` y `tests/contact.test.mjs`. Reemplazar cuando GitHub lo solicite y confirmar todos los cambios en un único commit. Los tres paquetes de contenido, el manifiesto, prepare-assets.mjs, instagram.mjs, render.yaml y las pruebas de Instagram **no se modificaron ni se vuelven a subir**. No modificar ni borrar las variables de Instagram en Render. Esperar a que Render publique automáticamente (o usar Manual Deploy → Deploy latest commit); verificar /healthz, que debe decir V0.2.3. Si hiciera falta volver atrás, usar el commit anterior (V0.2.2).
+
+El diseño responsive agrega portada prioritaria para pantallas estrechas, navegación fija inferior (Inicio, Publicaciones, UIC COM, Hacete socio), menú con accesos grandes, deslizamiento del carrusel, áreas seguras de iPhone, tarjetas, imágenes sin recorte en publicaciones, selectores y formularios táctiles. El diseño de escritorio se conserva, excepto el formulario institucional mejorado. La visualización en iPhone/Safari y Android/Chrome físicos debe verificarse tras instalar; el motor de navegador de prueba local no estaba disponible.
+
+## Contacto y Hacete socio (nueva sección)
+
+Referencias contrastadas con https://uic-campana.com.ar/hacete-socio/: los 8 campos originales de empresa/contacto, CUIT, Rubro y clasificación Micro, Pequeña, Mediana tramo 1/2, Grande, las 33 actividades originales y la documentación para socios. Se organizaron en Logística, Servicios y Fabricación, con opciones múltiples, descripción libre de "Otra actividad" independiente por área y algunas nuevas especialidades propuestas. Se distinguen solicitud de alta, actualización de planilla técnica, cambio de datos, adhesión a débito automático y consultas/reclamos. Las planillas originales se enlazan en la web vigente. La UIC debe resguardar y alojar esos archivos antes de trasladar el dominio; no se copió ningún archivo bancario. Por seguridad, se permiten únicamente dos adjuntos PDF (hasta 3 MiB cada uno, inscripción y técnica); la adhesión al débito automático se gestionará por canal seguro, sin solicitar datos bancarios en la web. No hay análisis antimalware de adjuntos: la Secretaría debe tratarlos como no confiables.
+
+### Envío institucional (desactivado hasta autorización y prueba)
+
+El formulario prepara una vista previa local cuando falta la configuración; **no transmite datos ni simula envío**. Para habilitar el envío en Render, primero confirmar con Néstor el correo institucional, configurar un remitente verificado y el servicio HTTPS de envío (se preparó integración Resend, compatible con Render Free, que bloquea SMTP), y configurar un widget de protección contra abuso Cloudflare Turnstile para el dominio de Render y el futuro dominio UIC. No se crearon cuentas de terceros. Revisar costos/límites del proveedor antes de activar. Todas las variables se configuran en Render > Environment, nunca con valores reales en el repositorio:
+
+- UIC_CONTACT_EMAIL: única dirección institucional de recepción de consultas y trámites.
+- UIC_EMAIL_FROM: dirección de envío verificada por Resend (puede ser distinta de la de recepción).
+- RESEND_API_KEY: secreto del proveedor de correo.
+- UIC_TURNSTILE_SITE_KEY: clave pública del widget de seguridad.
+- UIC_TURNSTILE_SECRET_KEY: secreto del widget.
+- UIC_PUBLIC_ORIGINS: URL(s) HTTPS exacta(s), separadas por coma; si no se define, usa RENDER_EXTERNAL_URL.
+
+Hasta completar las variables e integrar los servicios no se habilita el envío. La API verifica el origen, el token Turnstile en el servidor, actividades, datos, consentimiento y límites. Un correo va exclusivamente a UIC con los datos y adjuntos aceptados; el solicitante recibe un acuse con referencia, sin CUIT, otros datos ni adjuntos. Aceptación de correo por el proveedor no implica entrega confirmada ni alta de socio. No se guarda una base de datos de solicitantes en Render. La suscripción a comunicaciones se comunica como interés para que la UIC gestione el consentimiento, no ingresa automáticamente a Mailchimp. Validar el aviso de tratamiento de datos institucional, la seguridad de adjuntos, las bandejas reales y el flujo de alta antes de producción.
+
+## 1. GitHub (instalación completa desde cero)
+
+1. Descargar y descomprimir `UIC_Web_V0.2.3_GitHub_Render.zip`. No subir el ZIP entero.
 2. Entrar en https://github.com/new. Crear un repositorio **privado** llamado `uic-campana-web` (o utilizar el repositorio privado existente si ya se está usando para esta web).
 3. En el repositorio, elegir **Add file → Upload files** (en uno vacío, el enlace **uploading an existing file**). Arrastrar todos los archivos y la carpeta tests de la carpeta descomprimida; deben quedar en la raíz, no dentro de otra carpeta. Cada paquete de contenido es menor que 25 MiB; no hace falta descomprimir los archivos contenido-XX.tar.gz. Mantenerlos tal cual.
 4. Confirmar con **Commit changes** y verificar que index.html, package.json, server.mjs, instagram.mjs, prepare-assets.mjs, contenido-manifest.json y todos los paquetes contenido-XX.tar.gz aparecen en la raíz, junto con render.yaml. La rama debe ser main.
@@ -63,7 +87,9 @@ Cambios de la web: modificar los archivos de GitHub; Render desplegará main aut
 
 Para probar localmente con Node 22–24 y tar: `npm run build`, `npm test`, `npm start` y abrir http://localhost:3000. No utilizar el HTML abierto con doble clic como instalación: los archivos se sirven por HTTP. Los archivos multimedia y documentos se conservan sin transformación desde la revisión anterior, salvo la separación en paquetes. Los PDFs permiten solicitudes parciales para los lectores del navegador.
 
-Pruebas automatizadas: 416 publicaciones simuladas en varias páginas, altas/ediciones/bajas, carrusel, caché, acceso pendiente, rechazo de cuenta equivocada, revocación y URLs de paginación externas. El uso de la cuenta real no se ha verificado sin la vinculación y el token. No hay despliegue real en GitHub/Render aún.
+Pruebas automatizadas: 416 publicaciones simuladas en varias páginas, altas/ediciones/bajas, carrusel, caché, acceso pendiente, rechazo de cuenta equivocada, revocación y URLs de paginación externas. El uso de la cuenta real no se ha verificado sin la vinculación y el token. La V0.2.2 fue instalada por Néstor en GitHub/Render. Esta revisión no se ha desplegado allí todavía.
+
+Pruebas de correo: validación de tres áreas, otras actividades, adjuntos, modo desactivado, origen y CAPTCHA, destinatarios, acuse sin datos sensibles, errores de envío y límites de frecuencia. El proveedor está simulado en pruebas; no se enviaron correos reales.
 
 Documentación de referencia:
 - https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/
@@ -71,3 +97,6 @@ Documentación de referencia:
 - https://render.com/docs/free
 - https://render.com/docs/deploy-node-express-app
 - https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+- https://render.com/docs/outbound-connections
+- https://resend.com/docs/api-reference/emails/send-email
+- https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
