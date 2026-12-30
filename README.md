@@ -1,3 +1,28 @@
+# Unión Industrial de Campana — UIC Web V0.2.4
+
+**30 de diciembre de 2026 · Rescate documental y copias de consulta**
+
+Se recuperaron 371 de los 375 PDF pendientes. Se conservan los 69 anteriores y los originales intactos. De los recuperados, 59 tienen una copia de consulta optimizada; 312 se sirven sin cambios. Cuatro enlaces quedan pendientes. El catálogo registra 444 referencias con su fuente y fecha asociada cuando consta. En Memoria institucional > Archivo documental PDF hay un buscador cronológico inicial.
+
+## Actualización desde V0.2.3 (mismo GitHub y Render)
+
+1. Descomprimir el parche y subir sus archivos a la raíz de `tecnolok-2025/uic-campana-web`, rama main, conservando las rutas. No subir el ZIP. No resubir los paquetes contenido-XX.tar.gz de V0.2.3.
+2. Descargar los siete grupos ZIP de consulta y extraerlos en una carpeta de trabajo. Cada grupo contiene varias carpetas `lote-NNN` que deben cargarse en `archivo-documental/contenido/`. En GitHub, navegar a `archivo-documental/contenido/`, usar Add file > Upload files y arrastrar **una carpeta lote-NNN completa cada vez**. No subir los ZIP de grupo. Mantener nombres y rutas. Confirmar el commit antes del siguiente lote. Cada archivo es de hasta 18 MiB; las carpetas son de hasta 40 MiB. Si la interfaz rechaza una carpeta por peso, subir sus archivos en dos pasos conservando la ruta.
+3. Render conserva su configuración: Build Command `npm run build`, Start Command `npm start`, Health Check `/healthz`. No se requieren nuevas variables para estas copias de consulta ni otro servicio. Para evitar 31 despliegues, desactivar Auto-Deploy durante las cargas y al final ejecutar Manual Deploy > Deploy latest commit; volver a activar Auto-Deploy. El build verifica tamaño y SHA-256 de cada parte y reconstruye los PDF. Los incompletos permanecen pendientes; una parte alterada detiene el build.
+4. Verificar `/healthz` y `/api/archivo-documental`: `local` debe indicar 69; `consultas` debe contener 371 al terminar. En la web, Memoria institucional > Archivo documental PDF. Revisar documentos de distintos años. No cambiar el dominio hasta verificar 440/444, recuperar los cuatro faltantes y revisar permisos de difusión de documentos de terceros.
+5. Guardar los 371 originales como respaldo institucional usando el kit incluido y/o los ZIP de originales. No subir los originales pesados a main. No eliminar los documentos del sitio anterior hasta tener respaldo confirmado.
+
+## Originales en GitHub Release (opcional, no requerido para consulta)
+
+Si se desea preservar los originales en GitHub, crear un Release `archivo-uic-v1` y adjuntar los PDF UIC-PDF-NNN.pdf, sin renombrar. Si el Release es inmutable, cargar todo en borrador antes de publicarlo. El kit incluye descarga verificada y subida opcional mediante GitHub CLI, sin sobrescribir archivos. Configurar en Render las variables `UIC_ARCHIVE_REPO`, `UIC_ARCHIVE_TAG` y `UIC_ARCHIVE_GITHUB_TOKEN` (token fine-grained del repositorio con Contents: Read) solo para ofrecer acceso al original desde el portal. No compartir secretos. Los originales no se verán si el Release no se configura. El tráfico de Render está sujeto a sus límites de plan.
+
+## Instalación completa
+
+La distribución GitHub_Render contiene el código completo y los 69 PDF previos. Los siete grupos de consulta se entregan por separado por su tamaño. No crear otro servicio si ya está instalada la V0.2.3. 
+El SMTP institucional y la clasificación temática enriquecida corresponden a una etapa posterior. Este parche no cambia Instagram ni los formularios. `npm run build && npm test` para verificar el código; la instalación real debe probarse en Render.
+
+## Documentación previa de V0.2.3 (referencia histórica)
+
 # Unión Industrial de Campana — UIC Web V0.2.3
 **Revisión de despliegue — 30 de diciembre de 2026**
 

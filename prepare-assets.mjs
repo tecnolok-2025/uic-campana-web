@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
+import {prepareDocumentCopies} from './prepare-documentos.mjs';
 const root=fileURLToPath(new URL('.',import.meta.url));
 const manifest=JSON.parse(readFileSync(join(root,'contenido-manifest.json'),'utf8'));
 const hash=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -18,3 +19,5 @@ for(const [file,digest] of Object.entries(manifest.files)){
  if(!/^(assets\/[A-Za-z0-9_-]+\.(webp|jpg|png)|media\/\d{4}\.(jpg|png|webp|gif)|documentos-locales\/\d{3}\.pdf)$/.test(file)||!statSync(join(output,file)).isFile()||hash(join(output,file))!==digest)throw Error('Archivo dañado: '+file);
 }
 console.log('Contenido institucional verificado: '+Object.keys(manifest.files).length+' archivos.');
+
+prepareDocumentCopies(root,output);

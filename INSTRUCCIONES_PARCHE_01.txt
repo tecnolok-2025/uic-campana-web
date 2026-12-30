@@ -1,0 +1,10 @@
+UIC / PARCHE 01 - ACTUALIZACIÓN DESDE V0.2.3
+
+ESTADO: PREPARADO Y AUDITABLE; NO INSTALAR TODAVÍA.
+Este parche contiene solamente archivos nuevos o modificados entre el paquete V0.2.3 y V0.2.4.
+No contiene los PDF recuperados. Si se sube antes de los grupos documentales, la aplicación puede desplegar sin la colección completa.
+La futura instalación debe coordinarse para evitar despliegues automáticos incompletos en Render.
+Mantener el commit 1455f17 como referencia de reversión.
+No borrar los tres contenido-XX.tar.gz ni el contenido-manifest.json existentes.
+No modificar las variables de entorno de Render.
+Los siguientes parches de PDF y su catálogo final deben estar listos y validados ANTES de publicar.
