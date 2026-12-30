@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: uic-campana-web
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: IG_EXPECTED_USERNAME
+        value: uic_campana
+      - key: IG_API_VERSION
+        value: v26.0
+      - key: IG_CACHE_SECONDS
+        value: "300"
