@@ -24,7 +24,7 @@ const app=createServer(async(req,res)=>{
  const localDoc=webCopy&&(!docMatch[2]||webCopy.tipo==='original')?join(publicDir,'archivo-documental',docMatch[1]+'.pdf'):null;
  if(!localDoc&&await archive.handle(req,res,path))return;
  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'});res.end();return}
- if(path==='/healthz'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end(req.method==='HEAD'?'':'ok · UIC Web V0.2.4');return}
+ if(path==='/healthz'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end(req.method==='HEAD'?'':'ok · UIC Web V0.2.8');return}
  if(path==='/api/instagram'){
   const data=await ig.get();res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(req.method==='HEAD'?'':JSON.stringify(data));return;
  }
@@ -53,5 +53,5 @@ const app=createServer(async(req,res)=>{
   const stream=createReadStream(file,options);stream.on('error',()=>res.destroy());if(gzip)stream.pipe(createGzip({level:3})).pipe(res);else stream.pipe(res);
  }catch{res.writeHead(404);res.end('No encontrado')}
 });
-app.listen(Number(process.env.PORT||3000),'0.0.0.0',()=>console.log('UIC Web V0.2.4 disponible'));
+app.listen(Number(process.env.PORT||3000),'0.0.0.0',()=>console.log('UIC Web V0.2.8 disponible'));
 const interval=setInterval(()=>void ig.get(),300000);interval.unref();
