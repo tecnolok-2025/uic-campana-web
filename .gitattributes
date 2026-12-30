@@ -1,0 +1,5 @@
+# UIC: preservar bytes originales
+/assets/** -text -diff -merge -filter -ident
+/media/** -text -diff -merge -filter -ident
+/documentos-locales/** -text -diff -merge -filter -ident
+/archivo-documental/contenido/** -text -diff -merge -filter -ident
