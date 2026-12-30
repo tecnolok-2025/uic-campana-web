@@ -1,18 +1,4 @@
 {
-  "packs": [
-    {
-      "name": "contenido-01.tar.gz",
-      "sha256": "9b859dd587fcdde7c0dfc536e7d4af52c4bc94c6af4b287eca090e6766095556"
-    },
-    {
-      "name": "contenido-02.tar.gz",
-      "sha256": "1fbbd7e3099f2fe2deeeaf5e853ae6b2b1c920694c0303e4eea156a2ebf82527"
-    },
-    {
-      "name": "contenido-03.tar.gz",
-      "sha256": "ec86d7be2529bc26af0d24409e7f70d6b6ff39200de322fa5e917401ca28e72c"
-    }
-  ],
   "files": {
     "documentos-locales/001.pdf": "392f84bd6065d0c2bf38c7637c660a7586819eb63171a23f0456980d53f02dd9",
     "media/0087.png": "3c49d64549886054aa3bd103b9e0ae84b08b9505cd335555f66c39c428d6528b",
