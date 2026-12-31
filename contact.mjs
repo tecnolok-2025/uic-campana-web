@@ -1,7 +1,7 @@
 // Private, read-only website plus explicit contact submissions. No database or
 // applicant data on disk. Mail provider and bot protection stay disabled by default.
 import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
+import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 const catalog=JSON.parse(readFileSync(new URL('./membership-catalog.json',import.meta.url),'utf8'));
 const emailPattern=/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/u;
 const validEmail=x=>typeof x==='string'&&x.length<=254&&emailPattern.test(x);
@@ -67,53 +67,53 @@ export function institutionText(f){
  return lines.join('\n');
 }
 export function createContact({env=process.env,fetcher=fetch,clock=Date.now}={}){
- const contactRecipient=String(env.UIC_CONTACT_EMAIL||'').trim(),membershipRecipient=String(env.UIC_MEMBERSHIP_EMAIL||contactRecipient).trim(),sender=String(env.UIC_EMAIL_FROM||'').trim();
- const apiKey=String(env.RESEND_API_KEY||'').trim(),siteKey=String(env.UIC_TURNSTILE_SITE_KEY||'').trim(),secret=String(env.UIC_TURNSTILE_SECRET_KEY||'').trim();
+ const key=String(env.UIC_MAIL_RELAY_TOKEN||'').trim();
+ const relay='https://beneficios-uic.onrender.com/api/uic-web-mail/v1';
  const origins=new Set();for(const entry of String(env.UIC_PUBLIC_ORIGINS||env.RENDER_EXTERNAL_URL||'').split(',').map(x=>x.trim()).filter(Boolean)){
   try{const u=new URL(entry);if(u.protocol==='https:'&&!u.username&&!u.password)origins.add(u.origin)}catch{}
  }
- const enabled=String(env.UIC_FORMS_ENABLED??'true').toLowerCase()!=='false'&&validEmail(contactRecipient)&&validEmail(membershipRecipient)&&validEmail(sender)&&!!apiKey&&!!siteKey&&!!secret&&origins.size>0;
- const limit=new Map();let global=[];
+ const enabled=String(env.UIC_FORMS_ENABLED??'true').toLowerCase()!=='false'&&key.length>=32&&origins.size>0;
+ const limit=new Map(),usedTokens=new Map();let global=[];
  const emailKey=x=>createHash('sha256').update(x.toLowerCase()).digest('hex');
+ const sign=x=>createHmac('sha256',key).update('uic-web-form-v1:'+x).digest('base64url');
+ const MAX_AGE=2*3600000;
+ function issueToken(){const data=clock().toString()+'.'+randomBytes(16).toString('hex');return data+'.'+sign(data)}
+ function verifyToken(token,reference){
+  if(typeof token!=='string'||token.length>180)fail('Volvé a cargar el formulario para iniciar una solicitud.',400);
+  const parts=token.split('.');if(parts.length!==3||!/^\d{1,16}$/.test(parts[0])||!/^[a-f0-9]{32}$/.test(parts[1]))fail('Verificación de formulario inválida.',400);
+  const [stamp,nonce,sig]=parts,expected=sign(stamp+'.'+nonce),now=clock(),at=Number(stamp);
+  if(!/^[A-Za-z0-9_-]{43}$/.test(sig)||sig.length!==expected.length||!timingSafeEqual(Buffer.from(sig),Buffer.from(expected)))fail('Verificación de formulario inválida.',400);
+  if(now-at<1500||now-at>MAX_AGE)fail('Verificación de formulario vencida o demasiado rápida. Volvé a cargar el formulario.',400);
+  for(const [n,x] of usedTokens)if(now-x.at>MAX_AGE)usedTokens.delete(n);
+  const prior=usedTokens.get(nonce);
+  if(prior&&prior.reference!==reference)fail('Volvé a cargar el formulario para otra solicitud.',400);
+  if(!prior&&usedTokens.size>=200)fail('Se alcanzó el límite temporal de solicitudes.',429);
+  usedTokens.set(nonce,{reference,at});
+ }
  function checkRate(email){
-  const at=clock(),hour=3600000;
-  global=global.filter(t=>at-t<hour);
-  for(const [key,v] of limit)if(at-v.last>hour)limit.delete(key);
-  const key=emailKey(email),entry=limit.get(key)||{n:0,last:at};
+  const at=clock(),hour=3600000;global=global.filter(t=>at-t<hour);
+  for(const [k,v] of limit)if(at-v.last>hour)limit.delete(k);
+  const k=emailKey(email),entry=limit.get(k)||{n:0,last:at};
   if(global.length>=20||entry.n>=3)fail('Se alcanzó el límite temporal de solicitudes. Reintentá más tarde.',429);
-  return ()=>{global.push(at);limit.set(key,{n:entry.n+1,last:at})};
+  global.push(at);limit.set(k,{n:entry.n+1,last:at});
  }
- async function verifyCaptcha(token,origin){
-  if(typeof token!=='string'||!token||token.length>2048)fail('Completá la verificación de seguridad.',400);
-  let data;try{
-   const r=await fetcher('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({secret,response:token}),signal:AbortSignal.timeout(12000),redirect:'error'});
-   if(!r.ok)throw Error();data=await r.json();
-  }catch{fail('No se pudo verificar la seguridad. Reintentá.',503)}
-  if(data.success!==true||data.hostname!==new URL(origin).hostname||data.action!=='uic_contact')fail('Verificación vencida o inválida. Reintentá.',400);
- }
- async function sendMail(payload,key){
-  try{
-   const r=await fetcher('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+apiKey,'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000),redirect:'error'});
-   if(!r.ok)return false;const data=await r.json();return typeof data.id==='string'&&!!data.id;
-  }catch{return false}
- }
- function config(){return enabled?{enabled:true,siteKey}:{enabled:false}}
+ function config(){return enabled?{enabled:true,formToken:issueToken()}:{enabled:false}}
  async function submit(raw,origin){
   if(!enabled)fail('El correo institucional todavía no fue habilitado. No se enviaron los datos.',503);
   if(!origins.has(origin))fail('Origen de la solicitud no autorizado.',403);
-  const f=validateContact(raw);
-  const recipient=f.kind==='membership'?membershipRecipient:contactRecipient;
-  // Server verification, rate limit and a fixed institutional recipient: no open relay.
-  await verifyCaptcha(raw.captchaToken,origin);
-  const charge=checkRate(f.email);charge();
-  const reference=f.requestId;
-  const subject=f.kind==='membership'?'UIC · Gestión de socios':'UIC · Consulta institucional';
-  const internal={from:'Unión Industrial de Campana <'+sender+'>',to:[recipient],reply_to:f.email,subject:subject+' · '+reference.slice(0,8),text:institutionText(f),...(f.files.length?{attachments:f.files}:{})};
-  if(!await sendMail(internal,'uic-institution/'+reference))fail('No se pudo confirmar el envío a la UIC. Reintentá con los mismos datos.',502);
-  // Never send the application, CUIT, attachments or sensitive fields to the email supplied.
-  const receipt={from:'Unión Industrial de Campana <'+sender+'>',to:[f.email],reply_to:recipient,subject:'UIC · Acuse de recibo de tu solicitud',text:'Recibimos tu solicitud a través de la web de la Unión Industrial de Campana. La Secretaría revisará tu gestión.\n\nReferencia: '+reference+'\n\nEste mensaje no constituye aprobación del alta como socio. Si no realizaste la solicitud, podés ignorar este correo.'};
-  const receiptSent=await sendMail(receipt,'uic-receipt/'+reference);
-  return {ok:true,reference,receipt:receiptSent};
+  const f=validateContact(raw);verifyToken(raw.formToken,f.requestId);checkRate(f.email);
+  const payload={kind:f.kind,reference:f.requestId,replyTo:f.email,text:institutionText(f),attachments:f.files};
+  let response,data;
+  try{
+   response=await fetcher(relay,{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(50000),redirect:'error'});
+   data=await response.json();
+  }catch{fail('No se pudo confirmar la entrega. Conservá la referencia y consultá a Secretaría antes de repetir.',502)}
+  if(!response.ok||data.ok!==true||data.reference!==f.requestId){
+   if(response.status===429)fail('Se alcanzó el límite temporal de solicitudes. Reintentá más tarde.',429);
+   if(data.uncertain||response.status===409)fail('La entrega no se pudo confirmar. Conservá la referencia y consultá a Secretaría antes de repetir.',502);
+   fail('No se pudo confirmar el envío a la UIC. Reintentá más tarde.',502);
+  }
+  return {ok:true,reference:f.requestId};
  }
  return {config,submit};
 }

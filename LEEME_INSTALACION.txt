@@ -1,19 +1,19 @@
-# UIC Web V0.2.10 — parche acumulativo
-Aplicar en la raíz de la rama main del repositorio tecnolok-2025/uic-campana-web, **ya actualizado a V0.2.8 o V0.2.9**.
+# UIC Web V0.2.11 — parche acumulativo
+Aplicar en la raíz de la rama main del repositorio tecnolok-2025/uic-campana-web, **ya actualizado a V0.2.8, V0.2.9 o V0.2.10**.
 Extraer este ZIP y subir su CONTENIDO mediante Add file > Upload files. No subir el ZIP ni su carpeta contenedora. No usar GitHub Desktop.
 Este parche incluye nuevamente los cuatro PDF originales susceptibles a normalización de Git y .gitattributes. No sustituye ni vuelve a cargar los otros documentos.
-Cambios: portada con nuestras pymes, selector UIC CE con acceso Windows y Universal (celular, tablet y PC), sin polling de Instagram ni del servidor, consultas documentales locales por defecto, carrusel en pausa tras 60 s sin actividad, registro operativo reducido UIC_TRAFFIC, variables de correo separables y número de revisión visible.
+Cambios: portada con nuestras pymes, selector UIC CE con acceso Windows y Universal (celular, tablet y PC), sin polling de Instagram ni del servidor, consultas documentales locales por defecto, carrusel en pausa tras 60 s sin actividad, registro operativo reducido UIC_TRAFFIC, envío mediante SMTP existente de Beneficios UIC y número de revisión visible.
 Configuración: Render > uic-campana-web > Environment. No publicar secretos en GitHub. Preservar variables actuales. No aplicar archivos .env con credenciales de ejemplo.
 - UIC_CE_MOBILE_URL: dirección HTTPS de UIC CE Universal; se usa la dirección histórica https://uic-ce-universal.uic-ce.workers.dev/ si no se configura. Confirmar funcionamiento y revisión publicada antes de comunicarlo a socios. Dejar explícitamente vacía para deshabilitar. UIC_WCE_URL se admite como configuración heredada si no se define UIC_CE_MOBILE_URL.
 - UIC_CE_WINDOWS_URL: URL HTTPS pública del instalador Windows definitivo. No se incluye el ejecutable 1.4.5 en la web por ahora; la revisión 1.5.0 requiere verificar un instalador compilado. Sin enlace, la página muestra publicación pendiente. No configurar el gateway como enlace de usuario.
-- UIC_CONTACT_EMAIL: destinatario institucional confirmado por Néstor: altasocio@uic-campana.com.ar.
-- UIC_MEMBERSHIP_EMAIL: configurar altasocio@uic-campana.com.ar; por defecto usa UIC_CONTACT_EMAIL.
-- UIC_EMAIL_FROM: correo remitente de dominio verificado en Resend; RESEND_API_KEY: clave de envío.
-- UIC_TURNSTILE_SITE_KEY y UIC_TURNSTILE_SECRET_KEY: claves del sitio Turnstile; registrar el dominio Render y el institucional al migrar.
+- UIC_MAIL_RELAY_TOKEN: misma clave aleatoria y privada de al menos 32 caracteres en beneficios-uic y uic-campana-web. Nunca publicar en GitHub ni compartir por chat.
+- UIC_FORMS_ENABLED=false: mantener pausados los formularios hasta que se pruebe el relay. Luego true habilita Contacto y Hacete Socio.
 - UIC_PUBLIC_ORIGINS: orígenes HTTPS autorizados separados por coma; si falta, se usa RENDER_EXTERNAL_URL.
-- UIC_FORMS_ENABLED=false permite pausar manualmente ambos formularios; por defecto opera solo si todas las credenciales requeridas están presentes.
+- Beneficios UIC tiene un parche separado del backend sobre commit e2d0de9 y versión 5.1.8. Instalarlo primero. Configurar UIC_WEB_RELAY_ENABLED=true y la misma clave. El relay envía exclusivamente a altasocio@uic-campana.com.ar, usando SMTP ya configurado, sin modificar la cola de difusión ni la base.
+- El correo del solicitante se usa como Reply-To; no se envía acuse automático a direcciones no verificadas. Se muestra una referencia en pantalla. Protección mediante token firmado temporal, honeypot y límites de frecuencia en memoria; no equivale a CAPTCHA persistente.
+- No se requieren Resend ni Turnstile. Las variables anteriores pueden mantenerse sin uso, no es necesario eliminarlas.
 - IG_USER_ID, IG_ACCESS_TOKEN, IG_EXPECTED_USERNAME, IG_API_VERSION, IG_CACHE_SECONDS: preservar valores de Meta. Caché sugerida 300 segundos.
 - UIC_ARCHIVE_REPO, UIC_ARCHIVE_TAG, UIC_ARCHIVE_GITHUB_TOKEN: opcionales, solo si se publica una release con originales; el archivo local no requiere credenciales.
 - UIC_TRAFFIC_LOG=true (predeterminado): registra categorías del agente, host referente y ruta conocida. Sin IP del visitante, cuerpos, parámetros ni credenciales. Filtrar Logs por UIC_TRAFFIC. No mide personas únicas; la clasificación es orientativa y una solicitud externa puede despertar el servicio.
 - PORT y RENDER_EXTERNAL_URL: administrados por Render, no definir manualmente.
-Pruebas locales: 27 pruebas superadas; compilación de los 406 archivos institucionales y las 371 copias de consulta; servicio HTTP probado y las 4 copias reparadas descargables. La inspección visual en navegador no pudo ejecutarse en el entorno. Acceso Universal histórico no verificado en vivo; instalador definitivo, Meta y correo reales no probados. No se desplegó en producción.
+Pruebas locales: 27 pruebas superadas; compilación de los 406 archivos institucionales y las 371 copias de consulta; servicio HTTP probado y las 4 copias reparadas descargables. La inspección visual en navegador no pudo ejecutarse en el entorno. Acceso Universal histórico no verificado en vivo; instalador definitivo, Meta y correo SMTP real no probados. No se desplegó en producción.

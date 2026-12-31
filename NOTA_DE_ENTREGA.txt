@@ -1,1 +1,1 @@
-V0.2.10 — Parche acumulativo V0.2.8/0.2.9: portada PyME, selector UIC CE Windows y celular/Universal, acceso bajo demanda, tráfico y formularios. Ver LEEME_INSTALACION.txt. No incluye credenciales ni instalador Windows.
+V0.2.11 — Parche acumulativo V0.2.8/0.2.9/0.2.10. Contacto y Hacete Socio mediante relay autenticado de Beneficios UIC. No usa Resend ni Turnstile. Ver LEEME_INSTALACION.txt.
