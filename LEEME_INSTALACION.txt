@@ -1,15 +1,19 @@
-# UIC Web — V0.2.8
-Distribución integral de la base recuperada V0.2.4 con archivo documental y revisión visible.
-
-## Contenido
-- 10 imágenes de portada, 327 imágenes de publicaciones y 69 PDF locales, verificados contra el manifiesto original.
-- 371 copias de consulta recuperadas, de las cuales 312 son originales y 59 optimizadas. Los documentos se conservan en los lotes de contenido, con verificación SHA-256 y reconstrucción automática durante el build.
-- Cuatro documentos pendientes de recuperación, identificados en el catálogo. Total inventariado: 444; disponibles localmente: 440.
-
-## Instalación
-Extraer el ZIP una sola vez. La carpeta UIC_Web_V0.2.8 es la raíz del proyecto; sus archivos y subcarpetas constituyen el contenido a publicar en el repositorio. No subir el ZIP como archivo único al repositorio.
-Requisitos: Node.js 22–24. Ejecutar npm test, npm run build y npm start para probar localmente. En Render: build npm run build, start npm start, health check /healthz.
-No sustituir ni borrar el repositorio actual sin una copia de seguridad y una comparación con la versión desplegada. Preservar variables de entorno existentes. Instagram y contacto requieren las credenciales correspondientes; no se incluyen secretos en el ZIP.
-
-## Alcance
-No se pudo verificar una base V0.2.5 ni las modificaciones posteriores externas a la base recuperada. Esta distribución no certifica funcionalidades no presentes en los archivos recibidos ni el funcionamiento de servicios externos en producción.
+# UIC Web V0.2.10 — parche acumulativo
+Aplicar en la raíz de la rama main del repositorio tecnolok-2025/uic-campana-web, **ya actualizado a V0.2.8 o V0.2.9**.
+Extraer este ZIP y subir su CONTENIDO mediante Add file > Upload files. No subir el ZIP ni su carpeta contenedora. No usar GitHub Desktop.
+Este parche incluye nuevamente los cuatro PDF originales susceptibles a normalización de Git y .gitattributes. No sustituye ni vuelve a cargar los otros documentos.
+Cambios: portada con nuestras pymes, selector UIC CE con acceso Windows y Universal (celular, tablet y PC), sin polling de Instagram ni del servidor, consultas documentales locales por defecto, carrusel en pausa tras 60 s sin actividad, registro operativo reducido UIC_TRAFFIC, variables de correo separables y número de revisión visible.
+Configuración: Render > uic-campana-web > Environment. No publicar secretos en GitHub. Preservar variables actuales. No aplicar archivos .env con credenciales de ejemplo.
+- UIC_CE_MOBILE_URL: dirección HTTPS de UIC CE Universal; se usa la dirección histórica https://uic-ce-universal.uic-ce.workers.dev/ si no se configura. Confirmar funcionamiento y revisión publicada antes de comunicarlo a socios. Dejar explícitamente vacía para deshabilitar. UIC_WCE_URL se admite como configuración heredada si no se define UIC_CE_MOBILE_URL.
+- UIC_CE_WINDOWS_URL: URL HTTPS pública del instalador Windows definitivo. No se incluye el ejecutable 1.4.5 en la web por ahora; la revisión 1.5.0 requiere verificar un instalador compilado. Sin enlace, la página muestra publicación pendiente. No configurar el gateway como enlace de usuario.
+- UIC_CONTACT_EMAIL: destinatario institucional confirmado por Néstor: altasocio@uic-campana.com.ar.
+- UIC_MEMBERSHIP_EMAIL: configurar altasocio@uic-campana.com.ar; por defecto usa UIC_CONTACT_EMAIL.
+- UIC_EMAIL_FROM: correo remitente de dominio verificado en Resend; RESEND_API_KEY: clave de envío.
+- UIC_TURNSTILE_SITE_KEY y UIC_TURNSTILE_SECRET_KEY: claves del sitio Turnstile; registrar el dominio Render y el institucional al migrar.
+- UIC_PUBLIC_ORIGINS: orígenes HTTPS autorizados separados por coma; si falta, se usa RENDER_EXTERNAL_URL.
+- UIC_FORMS_ENABLED=false permite pausar manualmente ambos formularios; por defecto opera solo si todas las credenciales requeridas están presentes.
+- IG_USER_ID, IG_ACCESS_TOKEN, IG_EXPECTED_USERNAME, IG_API_VERSION, IG_CACHE_SECONDS: preservar valores de Meta. Caché sugerida 300 segundos.
+- UIC_ARCHIVE_REPO, UIC_ARCHIVE_TAG, UIC_ARCHIVE_GITHUB_TOKEN: opcionales, solo si se publica una release con originales; el archivo local no requiere credenciales.
+- UIC_TRAFFIC_LOG=true (predeterminado): registra categorías del agente, host referente y ruta conocida. Sin IP del visitante, cuerpos, parámetros ni credenciales. Filtrar Logs por UIC_TRAFFIC. No mide personas únicas; la clasificación es orientativa y una solicitud externa puede despertar el servicio.
+- PORT y RENDER_EXTERNAL_URL: administrados por Render, no definir manualmente.
+Pruebas locales: 27 pruebas superadas; compilación de los 406 archivos institucionales y las 371 copias de consulta; servicio HTTP probado y las 4 copias reparadas descargables. La inspección visual en navegador no pudo ejecutarse en el entorno. Acceso Universal histórico no verificado en vivo; instalador definitivo, Meta y correo reales no probados. No se desplegó en producción.

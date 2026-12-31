@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+test('galería no consulta sin actividad real, limita frecuencia y limpia eventos al cerrar',async()=>{
+ const elements=new Map(),listeners=new Map();let now=1000000,calls=0;
+ const element=id=>{if(!elements.has(id))elements.set(id,{addEventListener(){},removeAttribute(){}});return elements.get(id)};
+ const document={hidden:false,getElementById:element,addEventListener:(type,f)=>listeners.set(type,f),removeEventListener:(type,f)=>{if(listeners.get(type)===f)listeners.delete(type)}};
+ const script=html.slice(html.indexOf('function attachSocialGallery(){'),html.indexOf('function uicComPage(){'));
+ const context=vm.createContext({document,location:{protocol:'https:'},Date:{now:()=>now},stopSocialGallery(){},socialController:null,timeoutSignal(){},fetch:async()=>{calls++;return {ok:true,json:async()=>({status:'pending'})}},setInterval(){throw Error('No debe existir polling')},e:x=>x,date:x=>x,short:x=>x});
+ vm.runInContext(script+'\nattachSocialGallery();',context);
+ const tick=()=>new Promise(r=>setImmediate(r));
+ assert.equal(calls,0);
+ listeners.get('pointermove')({isTrusted:false});await tick();assert.equal(calls,0);
+ document.hidden=true;listeners.get('pointermove')({isTrusted:true});await tick();assert.equal(calls,0);
+ document.hidden=false;listeners.get('pointermove')({isTrusted:true});await tick();assert.equal(calls,1);
+ listeners.get('keydown')({isTrusted:true});await tick();assert.equal(calls,1);
+ now+=300001;await tick();assert.equal(calls,1);
+ listeners.get('scroll')({isTrusted:true});await tick();assert.equal(calls,2);
+ element('social-refresh').onclick();await tick();assert.equal(calls,3);
+ context.socialController.destroy();assert.equal(listeners.size,0);
+});
+test('revision unificada, título PyME y nuevo acceso sin URL antigua',()=>{
+ assert.match(html,/Nuestra historia, nuestra industria, nuestras pymes/);
+ assert.match(html,/"url":"\/acceso-wce","action":"Elegir versión"/);
+ assert.doesNotMatch(html,/"url":"https:\/\/uic-comunicaciones\.onrender\.com\//);
+ assert.equal((html.match(/V0\.2\.10/g)||[]).length,2);
+ const server=readFileSync(new URL('../server.mjs',import.meta.url),'utf8');assert.doesNotMatch(server,/setInterval\(/);
+});

@@ -67,12 +67,12 @@ export function institutionText(f){
  return lines.join('\n');
 }
 export function createContact({env=process.env,fetcher=fetch,clock=Date.now}={}){
- const recipient=String(env.UIC_CONTACT_EMAIL||'').trim(),sender=String(env.UIC_EMAIL_FROM||'').trim();
+ const contactRecipient=String(env.UIC_CONTACT_EMAIL||'').trim(),membershipRecipient=String(env.UIC_MEMBERSHIP_EMAIL||contactRecipient).trim(),sender=String(env.UIC_EMAIL_FROM||'').trim();
  const apiKey=String(env.RESEND_API_KEY||'').trim(),siteKey=String(env.UIC_TURNSTILE_SITE_KEY||'').trim(),secret=String(env.UIC_TURNSTILE_SECRET_KEY||'').trim();
  const origins=new Set();for(const entry of String(env.UIC_PUBLIC_ORIGINS||env.RENDER_EXTERNAL_URL||'').split(',').map(x=>x.trim()).filter(Boolean)){
   try{const u=new URL(entry);if(u.protocol==='https:'&&!u.username&&!u.password)origins.add(u.origin)}catch{}
  }
- const enabled=validEmail(recipient)&&validEmail(sender)&&!!apiKey&&!!siteKey&&!!secret&&origins.size>0;
+ const enabled=String(env.UIC_FORMS_ENABLED??'true').toLowerCase()!=='false'&&validEmail(contactRecipient)&&validEmail(membershipRecipient)&&validEmail(sender)&&!!apiKey&&!!siteKey&&!!secret&&origins.size>0;
  const limit=new Map();let global=[];
  const emailKey=x=>createHash('sha256').update(x.toLowerCase()).digest('hex');
  function checkRate(email){
@@ -102,6 +102,7 @@ export function createContact({env=process.env,fetcher=fetch,clock=Date.now}={})
   if(!enabled)fail('El correo institucional todavía no fue habilitado. No se enviaron los datos.',503);
   if(!origins.has(origin))fail('Origen de la solicitud no autorizado.',403);
   const f=validateContact(raw);
+  const recipient=f.kind==='membership'?membershipRecipient:contactRecipient;
   // Server verification, rate limit and a fixed institutional recipient: no open relay.
   await verifyCaptcha(raw.captchaToken,origin);
   const charge=checkRate(f.email);charge();

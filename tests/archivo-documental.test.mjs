@@ -71,3 +71,12 @@ test('rechaza redirect fuera de GitHub y no revela token',async()=>{
 test('revocación elimina accesos anunciados después de caducar caché',async()=>{
  let now=100;const f=makeFetcher(),a=createArchive({env,fetcher:f.fetcher,clock:()=>now,documents:docs});await a.refresh();assert.deepEqual(a.buildStatus().available,['070']);now+=61000;f.revoke();await a.refresh();assert.deepEqual(a.buildStatus().available,[]);assert.equal(a.buildStatus().status,'unavailable');
 });
+test('consulta local y HEAD no llaman a GitHub aunque exista credencial',async()=>{
+ const m=makeFetcher(),a=createArchive({env,fetcher:m.fetcher,documents:docs,consultas:[{id:'070',tipo:'original',bytes:pdf.length}]});
+ await withServer(a,async base=>{
+  const data=await (await fetch(base+'/api/archivo-documental?local=1')).json();
+  assert.equal(data.consultas.length,1);assert.equal(m.seen.length,0);
+  assert.equal((await fetch(base+'/api/archivo-documental',{method:'HEAD'})).status,200);assert.equal(m.seen.length,0);
+  await fetch(base+'/api/archivo-documental');assert.ok(m.seen.length>0);
+ });
+});

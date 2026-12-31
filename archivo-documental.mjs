@@ -104,7 +104,7 @@ export function createArchive({env=process.env,fetcher=fetch,clock=Date.now,docu
  async function handle(req,res,path){
   if(path==='/api/archivo-documental'){
    if(!['GET','HEAD'].includes(req.method)){deny(res,405,'Método no permitido');return true}
-   await refresh();
+   if(req.method==='GET'&&new URL(req.url,'http://localhost').searchParams.get('local')!=='1')await refresh();
    res.writeHead(200,{'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?'':JSON.stringify(buildStatus()));return true;
   }
   const m=/^\/archivo-documental\/([0-9]{3})(?:-original)?\.pdf$/.exec(path);

@@ -70,3 +70,11 @@ test('consulta general y recibo al mismo destino institucional',async()=>{
  await c.submit({kind:'contact',name:'Prueba',email:'solicitante@example.org',company:'',phone:'',message:'Consulta',requestId:base.requestId,captchaToken:'valid',consent:true,files:[]},origin);
  const data=JSON.parse(m.calls[1].options.body);assert.deepEqual(data.to,[env.UIC_CONTACT_EMAIL]);assert.match(data.text,/Consulta/);
 });
+test('destinos separados y parada explícita de formularios',async()=>{
+ const m=mock(),c=createContact({env:{...env,UIC_MEMBERSHIP_EMAIL:'altas@example.org'},fetcher:m.fetcher});
+ const result=await c.submit(base,origin);assert.equal(result.ok,true);
+ assert.equal(JSON.parse(m.calls[1].options.body).to[0],'altas@example.org');
+ assert.equal(JSON.parse(m.calls[2].options.body).reply_to,'altas@example.org');
+ const off=createContact({env:{...env,UIC_FORMS_ENABLED:'false'},fetcher:m.fetcher});
+ assert.deepEqual(off.config(),{enabled:false});
+});
