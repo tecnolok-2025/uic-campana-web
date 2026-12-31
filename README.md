@@ -1,15 +1,29 @@
-# UIC Web — V0.2.8
-Distribución integral de la base recuperada V0.2.4 con archivo documental y revisión visible.
+# UIC Web — V0.3.0
 
-## Contenido
-- 10 imágenes de portada, 327 imágenes de publicaciones y 69 PDF locales, verificados contra el manifiesto original.
-- 371 copias de consulta recuperadas, de las cuales 312 son originales y 59 optimizadas. Los documentos se conservan en los lotes de contenido, con verificación SHA-256 y reconstrucción automática durante el build.
-- Cuatro documentos pendientes de recuperación, identificados en el catálogo. Total inventariado: 444; disponibles localmente: 440.
+Página web institucional de la Unión Industrial de Campana.
+Actualización editorial y técnica: 31 de diciembre de 2026.
 
-## Instalación
-Extraer el ZIP una sola vez. La carpeta UIC_Web_V0.2.8 es la raíz del proyecto; sus archivos y subcarpetas constituyen el contenido a publicar en el repositorio. No subir el ZIP como archivo único al repositorio.
-Requisitos: Node.js 22–24. Ejecutar npm test, npm run build y npm start para probar localmente. En Render: build npm run build, start npm start, health check /healthz.
-No sustituir ni borrar el repositorio actual sin una copia de seguridad y una comparación con la versión desplegada. Preservar variables de entorno existentes. Instagram y contacto requieren las credenciales correspondientes; no se incluyen secretos en el ZIP.
+## Actualización V0.3.0
 
-## Alcance
-No se pudo verificar una base V0.2.5 ni las modificaciones posteriores externas a la base recuperada. Esta distribución no certifica funcionalidades no presentes en los archivos recibidos ni el funcionamiento de servicios externos en producción.
+- Se incorporó **UIC y RED SUMMA – Plan de Acción 2027**, publicada el 30/12/2026 en el portal institucional original (ID 16537). Incluye texto completo, formato editorial y fotografía original de 1000 × 600, conservada localmente.
+- Las publicaciones se conservan en orden cronológico inverso, con la más reciente al comienzo.
+- Catálogo: 906 publicaciones (702 del respaldo y 204 del portal oficial); 164 corresponden a 2026.
+- Comparación realizada el 31/12/2026 contra las 20 noticias visibles en la portada y las 10 del RSS oficial.
+- Revisión V0.3.0 unificada en interfaz, pie, selector UIC CE, servidor, package.json y esta documentación.
+
+## Archivo documental e infraestructura
+
+- 10 imágenes de portada, 328 imágenes de publicaciones y 69 PDF locales verificados contra el manifiesto SHA-256.
+- 371 copias de consulta adicionales: 312 originales y 59 optimizadas. Total inventariado: 444 PDF; 440 disponibles localmente y 4 pendientes de recuperación.
+- Render y GitHub: Node.js 22–24. Build: `npm run build`; inicio: `npm start`; health check: `/healthz`.
+- Se mantiene la integración de Contacto y Asociate con el relay autenticado de Beneficios UIC y correo de destino altasocio@uic-campana.com.ar. No se añaden servicios externos ni se modifican sus variables de entorno. Verificación de envío real pendiente.
+- Se conserva la selección de acceso a UIC CE para Windows y móvil, sujeta a configuración de sus enlaces.
+
+## Instalación del parche
+
+Aplicar sobre la V0.2.11 desplegada. Extraer una vez el ZIP y subir el contenido de su carpeta raíz a la rama `main`, respetando las subcarpetas `media/` y `tests/`. No subir el ZIP ni eliminar archivos existentes. No usar GitHub Desktop. Confirmar el nuevo deploy en Render. Preservar las variables y credenciales actuales.
+
+Sitio de revisión: https://uic-campana-web.onrender.com
+Portal original de referencia: https://uic-campana.com.ar/
+
+No se incluye material privado de credenciales. No se ha desplegado este parche automáticamente.

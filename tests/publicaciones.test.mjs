@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url));
+const html=read('index.html').toString();
+const data=id=>JSON.parse(html.match(new RegExp('<script id="'+id+'" type="application/json">([\\s\\S]*?)</script>'))[1]);
+test('noticias nuevas al frente, secuencia cronológica sin duplicados y recuentos coherentes',()=>{
+ const {posts,stats}=data('catalog');
+ assert.equal(posts.length,906);
+ assert.deepEqual(posts.slice(0,10).map(p=>p.id),[16537,16534,16530,16527,16523,16520,16516,16513,16510,16507]);
+ assert.equal(new Set(posts.map(p=>p.id)).size,posts.length);
+ assert.ok(posts.every((p,i)=>i===0||posts[i-1].date>=p.date));
+ assert.equal(stats.totalPosts,posts.length);
+ assert.equal(stats.yearsAll['2026'],posts.filter(p=>p.date.startsWith('2026')).length);
+ assert.equal(stats.webPosts,posts.filter(p=>p.sourceKind==='web').length);
+ assert.equal(stats.lastAll,posts[0].date);
+});
+test('publicación 16537 íntegra, imagen original local verificada y sin duplicar portada',()=>{
+ const p=data('catalog').posts[0];
+ assert.equal(p.date,'2026-12-30');
+ assert.match(p.title,/RED SUMMA/);
+ assert.match(p.body,/<strong>Comunicación estratégica: del conflicto a la crisis<\/strong>/);
+ assert.match(p.body,/<strong>Inteligencia artificial aplicada a las PyMEs industriales<\/strong>/);
+ assert.match(p.body,/<strong>60%<\/strong>/);
+ assert.match(p.body,/<strong>Comisión Directiva UIC<\/strong>/);
+ assert.doesNotMatch(p.body,/<img/);
+ const cover=data('cover-index')['16537'][0];
+ const relative=data('assets')[cover.asset].slice(1);
+ assert.equal(relative,'media/0328.png');
+ const image=read(relative);
+ assert.equal(image.readUInt32BE(16),1000);
+ assert.equal(image.readUInt32BE(20),600);
+ assert.equal(createHash('sha256').update(image).digest('hex'),JSON.parse(read('contenido-manifest.json')).files[relative]);
+});
+test('la versión coincide en código, servidor y documentación',()=>{
+ assert.equal(JSON.parse(read('package.json')).version,'0.3.0');
+ for(const path of ['README.md','server.mjs','wce.mjs','LEEME_INSTALACION.txt']) assert.match(read(path).toString(),/V0\.3\.0/);
+ assert.doesNotMatch(html,/V0\.2\.11/);
+});

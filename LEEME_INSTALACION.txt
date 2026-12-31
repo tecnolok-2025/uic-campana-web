@@ -1,8 +1,8 @@
-# UIC Web V0.2.11 — parche acumulativo
-Aplicar en la raíz de la rama main del repositorio tecnolok-2025/uic-campana-web, **ya actualizado a V0.2.8, V0.2.9 o V0.2.10**.
+# UIC Web V0.3.0 — parche editorial y de revisión
+Aplicar exclusivamente sobre la V0.2.11 ya desplegada en la rama main del repositorio tecnolok-2025/uic-campana-web.
 Extraer este ZIP y subir su CONTENIDO mediante Add file > Upload files. No subir el ZIP ni su carpeta contenedora. No usar GitHub Desktop.
-Este parche incluye nuevamente los cuatro PDF originales susceptibles a normalización de Git y .gitattributes. No sustituye ni vuelve a cargar los otros documentos.
-Cambios: portada con nuestras pymes, selector UIC CE con acceso Windows y Universal (celular, tablet y PC), sin polling de Instagram ni del servidor, consultas documentales locales por defecto, carrusel en pausa tras 60 s sin actividad, registro operativo reducido UIC_TRAFFIC, envío mediante SMTP existente de Beneficios UIC y número de revisión visible.
+Preservar las carpetas existentes. Incorporar media/0328.png y los archivos de esta entrega en sus respectivas ubicaciones. No eliminar PDFs ni lotes existentes.
+Cambios: nueva publicación UIC y RED SUMMA – Plan de Acción 2027 (30/12/2026), imagen original local de 1000 × 600, catálogo de 906 publicaciones en orden inverso, manifiesto actualizado, README y revisión V0.3.0 unificados. Las funcionalidades de V0.2.11 se conservan. No modificar las variables ya configuradas.
 Configuración: Render > uic-campana-web > Environment. No publicar secretos en GitHub. Preservar variables actuales. No aplicar archivos .env con credenciales de ejemplo.
 - UIC_CE_MOBILE_URL: dirección HTTPS de UIC CE Universal; se usa la dirección histórica https://uic-ce-universal.uic-ce.workers.dev/ si no se configura. Confirmar funcionamiento y revisión publicada antes de comunicarlo a socios. Dejar explícitamente vacía para deshabilitar. UIC_WCE_URL se admite como configuración heredada si no se define UIC_CE_MOBILE_URL.
 - UIC_CE_WINDOWS_URL: URL HTTPS pública del instalador Windows definitivo. No se incluye el ejecutable 1.4.5 en la web por ahora; la revisión 1.5.0 requiere verificar un instalador compilado. Sin enlace, la página muestra publicación pendiente. No configurar el gateway como enlace de usuario.
@@ -16,4 +16,4 @@ Configuración: Render > uic-campana-web > Environment. No publicar secretos en 
 - UIC_ARCHIVE_REPO, UIC_ARCHIVE_TAG, UIC_ARCHIVE_GITHUB_TOKEN: opcionales, solo si se publica una release con originales; el archivo local no requiere credenciales.
 - UIC_TRAFFIC_LOG=true (predeterminado): registra categorías del agente, host referente y ruta conocida. Sin IP del visitante, cuerpos, parámetros ni credenciales. Filtrar Logs por UIC_TRAFFIC. No mide personas únicas; la clasificación es orientativa y una solicitud externa puede despertar el servicio.
 - PORT y RENDER_EXTERNAL_URL: administrados por Render, no definir manualmente.
-Pruebas locales: 27 pruebas superadas; compilación de los 406 archivos institucionales y las 371 copias de consulta; servicio HTTP probado y las 4 copias reparadas descargables. La inspección visual en navegador no pudo ejecutarse en el entorno. Acceso Universal histórico no verificado en vivo; instalador definitivo, Meta y correo SMTP real no probados. No se desplegó en producción.
+Validación de esta revisión: consultar NOTA_DE_ENTREGA.txt. No se desplegó en producción; correo real y enlaces externos no se verificaron.

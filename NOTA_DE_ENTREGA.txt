@@ -1,1 +1,10 @@
-V0.2.11 — Parche acumulativo V0.2.8/0.2.9/0.2.10. Contacto y Hacete Socio mediante relay autenticado de Beneficios UIC. No usa Resend ni Turnstile. Ver LEEME_INSTALACION.txt.
+UIC Web — V0.3.0 — 31/12/2026
+Parche incremental sobre V0.2.11.
+Nueva nota: UIC y RED SUMMA – Plan de Acción 2027 (30/12/2026), ID 16537.
+Fuente: https://uic-campana.com.ar/uic-y-red-summa-plan-de-accion-2027/
+Comparación: portada (20 publicaciones) y RSS oficial (10 publicaciones), 31/12/2026. Una publicación faltante; las demás ya estaban.
+Imagen original local 1000 × 600; sin PDF vinculado en la nueva nota.
+906 publicaciones; 164 del año 2026. Se mantiene íntegro el archivo de 444 PDF inventariados, 440 disponibles.
+Validación: 30/30 pruebas, build de 407 archivos institucionales y 371 copias de consulta, HTTP local de portada, imagen, selector UIC CE, /healthz y PDF.
+No se alteraron Contacto, Beneficios UIC, Instagram, la lógica de tráfico ni variables de entorno. No se verificaron envío real ni enlaces externos de aplicaciones. No se desplegó en producción ni se realizó prueba visual de navegador.
+Instalación: ver LEEME_INSTALACION.txt.
