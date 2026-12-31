@@ -1,7 +1,5 @@
-UIC Web V0.3.1 — monitor UIC COM de solo lectura
-Parche incremental sobre V0.3.0. No modifica publicaciones, imágenes institucionales, documentos ni demás servicios.
-Monitor en la portada: imagen superior sin recortes, flechas, contador, galería, texto desplazable debajo, ampliación de imágenes y botón compacto de reconsulta. No incluye enlaces al perfil, ni a publicaciones, ni botón de pantalla separada. Enlaces de menú llevan al mismo monitor.
-Consulta al hacerse visible y a demanda; sin polling. Compatibilidad con Instagram Login profesional y modo Facebook anterior.
-Pruebas locales: 34 pruebas superadas incluyendo simulaciones de 416 publicaciones y paginación. Conexión real pendiente de token autorizado de la UIC.
-Ver ACTIVAR_INSTAGRAM.txt y LEEME_INSTALACION.txt.
-Build verificado: 407 archivos institucionales y 371 copias de consulta. HTTP local correcto, respuesta sin autorización pendiente. La prueba visual en navegador no pudo ejecutarse porque el binario local de Chromium no estaba disponible.
+UIC Web V0.3.2 CORREGIDA — Acceso único UIC CE Universal
+Este paquete sustituye al parche V0.3.2 anterior. Solo modifica la web institucional.
+La pantalla incluye un único botón de acceso a Universal, cuatro pasos de licenciamiento y un mensaje editable para copiar o enviar manualmente por WhatsApp a Secretaría UIC (Majo).
+El usuario debe pegar el Código de Solicitud UICREQ1 generado en la aplicación. La página no almacena datos de la solicitud.
+Se conservan publicaciones, monitor Instagram, relay de correo y archivos documentales. No se modifican la aplicación Universal, el Gateway, el generador de claves, ni las variables de Render.

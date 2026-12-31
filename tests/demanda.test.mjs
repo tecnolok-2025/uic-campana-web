@@ -23,8 +23,8 @@ test('monitor consulta al hacerse visible, limita frecuencia y limpia eventos al
 });
 test('revision unificada, título PyME y nuevo acceso sin URL antigua',()=>{
  assert.match(html,/Nuestra historia, nuestra industria, nuestras pymes/);
- assert.match(html,/"url":"\/acceso-wce","action":"Elegir versión"/);
+ assert.match(html,/"url":"\/acceso-wce","action":"Acceder a UIC CE Universal"/);
  assert.doesNotMatch(html,/"url":"https:\/\/uic-comunicaciones\.onrender\.com\//);
- assert.equal((html.match(/V0\.3\.1/g)||[]).length,2);
+ assert.equal((html.match(/V0\.3\.2/g)||[]).length,2);
  const server=readFileSync(new URL('../server.mjs',import.meta.url),'utf8');assert.doesNotMatch(server,/setInterval\(/);
 });

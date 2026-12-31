@@ -1,7 +1,12 @@
-# UIC Web — V0.3.1
+# UIC Web — V0.3.2
 
 Página web institucional de la Unión Industrial de Campana.
 Actualización editorial y técnica: 31 de diciembre de 2026.
+
+## UIC CE Universal — V0.3.2
+
+- Una única pantalla institucional con acceso a Universal para todos los dispositivos. Los enlaces históricos de Windows y celular redirigen a Universal.
+- El instalador independiente deja de ofrecerse. La web incluye los pasos para generar el código UICREQ1 y activar la clave UICLIC1, con mensaje editable y envío manual a Secretaría UIC (Majo). No se modifica la aplicación Universal.
 
 ## Monitor UIC COM — V0.3.1
 
@@ -17,7 +22,7 @@ Actualización editorial y técnica: 31 de diciembre de 2026.
 - Las publicaciones se conservan en orden cronológico inverso, con la más reciente al comienzo.
 - Catálogo: 906 publicaciones (702 del respaldo y 204 del portal oficial); 164 corresponden a 2026.
 - Comparación realizada el 31/12/2026 contra las 20 noticias visibles en la portada y las 10 del RSS oficial.
-- Revisión V0.3.1 unificada en interfaz, pie, selector UIC CE, servidor, package.json y esta documentación.
+- Revisión V0.3.2 unificada en interfaz, pie, acceso UIC CE, servidor, package.json y esta documentación.
 
 ## Archivo documental e infraestructura
 
@@ -25,7 +30,7 @@ Actualización editorial y técnica: 31 de diciembre de 2026.
 - 371 copias de consulta adicionales: 312 originales y 59 optimizadas. Total inventariado: 444 PDF; 440 disponibles localmente y 4 pendientes de recuperación.
 - Render y GitHub: Node.js 22–24. Build: `npm run build`; inicio: `npm start`; health check: `/healthz`.
 - Se mantiene la integración de Contacto y Asociate con el relay autenticado de Beneficios UIC y correo de destino altasocio@uic-campana.com.ar. No se añaden servicios externos ni se modifican sus variables de entorno. Verificación de envío real pendiente.
-- Se conserva la selección de acceso a UIC CE para Windows y móvil, sujeta a configuración de sus enlaces.
+- Se conserva la URL configurada de UIC CE Universal; no se requiere instalador Windows.
 
 ## Instalación del parche
 

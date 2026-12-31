@@ -1,11 +1,11 @@
-# UIC Web V0.3.1 — monitor UIC COM
-Aplicar sobre V0.3.0 en la rama main de tecnolok-2025/uic-campana-web.
+# UIC Web V0.3.2 — acceso único UIC CE Universal
+Aplicar sobre V0.3.0, V0.3.1 o V0.3.2 anterior en la rama main de tecnolok-2025/uic-campana-web.
 Extraer y subir el CONTENIDO de la carpeta raíz; conservar archivos y variables existentes. No usar GitHub Desktop.
 No borrar ni reemplazar documentos, imágenes ni lotes de archivo; este parche solo modifica código y documentación.
-Novedad: monitor de Instagram de solo lectura integrado, con imagen completa, flechas, contador y texto desplazable; consulta al hacerse visible y sin polling. Para activar Instagram, ver ACTIVAR_INSTAGRAM.txt.
+Se elimina el selector Windows/celular: pantalla única de UIC CE Universal con guía de licencia y mensaje de WhatsApp para Majo. Solo se modifica la web institucional. Se conserva el monitor de Instagram de solo lectura integrado, con imagen completa, flechas, contador y texto desplazable; consulta al hacerse visible y sin polling. Para activar Instagram, ver ACTIVAR_INSTAGRAM.txt.
 Configuración: Render > uic-campana-web > Environment. No publicar secretos en GitHub. Preservar variables actuales. No aplicar archivos .env con credenciales de ejemplo.
 - UIC_CE_MOBILE_URL: dirección HTTPS de UIC CE Universal; se usa la dirección histórica https://uic-ce-universal.uic-ce.workers.dev/ si no se configura. Confirmar funcionamiento y revisión publicada antes de comunicarlo a socios. Dejar explícitamente vacía para deshabilitar. UIC_WCE_URL se admite como configuración heredada si no se define UIC_CE_MOBILE_URL.
-- UIC_CE_WINDOWS_URL: URL HTTPS pública del instalador Windows definitivo. No se incluye el ejecutable 1.4.5 en la web por ahora; la revisión 1.5.0 requiere verificar un instalador compilado. Sin enlace, la página muestra publicación pendiente. No configurar el gateway como enlace de usuario.
+- UIC_CE_WINDOWS_URL: ya no se utiliza. No hace falta eliminarla en Render.
 - UIC_MAIL_RELAY_TOKEN: misma clave aleatoria y privada de al menos 32 caracteres en beneficios-uic y uic-campana-web. Nunca publicar en GitHub ni compartir por chat.
 - UIC_FORMS_ENABLED=false: mantener pausados los formularios hasta que se pruebe el relay. Luego true habilita Contacto y Hacete Socio.
 - UIC_PUBLIC_ORIGINS: orígenes HTTPS autorizados separados por coma; si falta, se usa RENDER_EXTERNAL_URL.
