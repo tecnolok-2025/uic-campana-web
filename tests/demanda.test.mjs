@@ -25,6 +25,15 @@ test('revision unificada, título PyME y nuevo acceso sin URL antigua',()=>{
  assert.match(html,/Nuestra historia, nuestra industria, nuestras pymes/);
  assert.match(html,/"url":"\/acceso-wce","action":"Acceder a UIC CE Universal"/);
  assert.doesNotMatch(html,/"url":"https:\/\/uic-comunicaciones\.onrender\.com\//);
- assert.equal((html.match(/V0\.3\.2/g)||[]).length,2);
+ assert.equal((html.match(/V0\.3\.3/g)||[]).length,2);
  const server=readFileSync(new URL('../server.mjs',import.meta.url),'utf8');assert.doesNotMatch(server,/setInterval\(/);
+});
+
+test('UIC COM no duplica Inicio en ningún menú, pero su monitor permanece',()=>{
+ const layout=html.slice(html.indexOf('<body'),html.indexOf('<script id="catalog"'));
+ assert.doesNotMatch(layout,/data-nav="uic-com"|href="#\/uic-com"/);
+ assert.match(layout,/data-nav="" href="#\/">Inicio/);
+ assert.match(html,/\.mobile-dock\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+ assert.match(html,/id="social-gallery"/);
+ assert.match(html,/mode==='uic-com'/);
 });

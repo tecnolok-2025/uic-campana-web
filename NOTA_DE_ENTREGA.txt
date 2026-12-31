@@ -1,5 +1,6 @@
-UIC Web V0.3.2 CORREGIDA — Acceso único UIC CE Universal
-Este paquete sustituye al parche V0.3.2 anterior. Solo modifica la web institucional.
+UIC Web V0.3.3 — Navegación simplificada
+Se elimina UIC COM como acceso redundante de menús y pie. Se conserva el monitor de Instagram en Inicio y la compatibilidad con enlaces históricos.
+Este paquete conserva las mejoras de V0.3.2 y solo modifica la web institucional.
 La pantalla incluye un único botón de acceso a Universal, cuatro pasos de licenciamiento y un mensaje editable para copiar o enviar manualmente por WhatsApp a Secretaría UIC (Majo).
 El usuario debe pegar el Código de Solicitud UICREQ1 generado en la aplicación. La página no almacena datos de la solicitud.
 Se conservan publicaciones, monitor Instagram, relay de correo y archivos documentales. No se modifican la aplicación Universal, el Gateway, el generador de claves, ni las variables de Render.

@@ -34,7 +34,7 @@ test('publicación 16537 íntegra, imagen original local verificada y sin duplic
  assert.equal(createHash('sha256').update(image).digest('hex'),JSON.parse(read('contenido-manifest.json')).files[relative]);
 });
 test('la versión coincide en código, servidor y documentación',()=>{
- assert.equal(JSON.parse(read('package.json')).version,'0.3.2');
- for(const path of ['README.md','server.mjs','wce.mjs','LEEME_INSTALACION.txt']) assert.match(read(path).toString(),/V0\.3\.2/);
+ assert.equal(JSON.parse(read('package.json')).version,'0.3.3');
+ for(const path of ['README.md','server.mjs','wce.mjs','LEEME_INSTALACION.txt']) assert.match(read(path).toString(),/V0\.3\.3/);
  assert.doesNotMatch(html,/V0\.2\.11/);
 });

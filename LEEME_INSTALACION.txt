@@ -1,5 +1,6 @@
-# UIC Web V0.3.2 — acceso único UIC CE Universal
-Aplicar sobre V0.3.0, V0.3.1 o V0.3.2 anterior en la rama main de tecnolok-2025/uic-campana-web.
+# UIC Web V0.3.3 — navegación simplificada
+Aplicar sobre V0.3.0, V0.3.1 o V0.3.2 en la rama main de tecnolok-2025/uic-campana-web.
+Se elimina la opción redundante UIC COM de los menús y pie. El monitor de Instagram sigue en Inicio. No modifica UIC CE.
 Extraer y subir el CONTENIDO de la carpeta raíz; conservar archivos y variables existentes. No usar GitHub Desktop.
 No borrar ni reemplazar documentos, imágenes ni lotes de archivo; este parche solo modifica código y documentación.
 Se elimina el selector Windows/celular: pantalla única de UIC CE Universal con guía de licencia y mensaje de WhatsApp para Majo. Solo se modifica la web institucional. Se conserva el monitor de Instagram de solo lectura integrado, con imagen completa, flechas, contador y texto desplazable; consulta al hacerse visible y sin polling. Para activar Instagram, ver ACTIVAR_INSTAGRAM.txt.

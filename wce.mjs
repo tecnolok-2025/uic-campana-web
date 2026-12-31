@@ -52,7 +52,7 @@ export function cePage(env=process.env){
 <div class="contact"><strong>Secretaría de la Unión Industrial de Campana</strong><p>(María José Godoy – Majo)</p><a href="${WHATSAPP}" target="_blank" rel="noopener noreferrer">WhatsApp: +54 9 3489 650104</a></div>
 <label for="request-message">Mensaje para solicitar la clave</label><p class="note">Reemplazá los datos entre corchetes y pegá el Código de Solicitud que copiaste en UIC CE. No incluyas contraseñas de correo.</p><textarea id="request-message" rows="11">${messageTemplate}</textarea>
 <div class="actions"><button class="button secondary" type="button" id="copy-request">Copiar mensaje</button><a class="button whatsapp" id="send-request" href="${initialWhatsApp}" target="_blank" rel="noopener noreferrer">Enviar WhatsApp a Majo</a></div><p id="copy-status" class="note" role="status" aria-live="polite"></p><p class="note">Revisá el mensaje y confirmá el envío en WhatsApp. La web no guarda ni envía automáticamente los datos.</p></section>
-<footer>Unión Industrial de Campana · Web V0.3.2</footer></main><script>${script}</script></body></html>`;
+<footer>Unión Industrial de Campana · Web V0.3.3</footer></main><script>${script}</script></body></html>`;
 }
 export function handleWce(req,res,env=process.env,path='/acceso-wce'){
  const url=ceLinks(env).mobile;
