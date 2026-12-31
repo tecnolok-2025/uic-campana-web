@@ -1,0 +1,18 @@
+UIC COM — Activación del acceso de lectura, V0.3.1
+1. Abrir https://developers.facebook.com/apps/ e ingresar con una cuenta con rol administrador/desarrollador de la aplicación UIC COM.
+2. En la aplicación, seleccionar Instagram > API setup with Instagram login (la denominación puede variar). La cuenta de Instagram debe ser profesional (empresa o creador).
+3. Agregar/vincular @uic_campana y generar un token. Ingresar el usuario y contraseña solamente en la pantalla oficial de Instagram/Meta. Si Meta exige rol de evaluador, aceptar la invitación desde la cuenta institucional. Confirmar que el permiso de lectura instagram_business_basic esté autorizado. No solicitar publicación, mensajes ni gestión de comentarios; el monitor solo realiza GET.
+4. En Render > uic-campana-web > Environment > Edit, añadir o actualizar, sin duplicados:
+IG_AUTH_MODE=instagram
+IG_EXPECTED_USERNAME=uic_campana
+IG_CACHE_SECONDS=300
+IG_ACCESS_TOKEN= [pegar en Render el token real, sin espacios; no compartir ni publicar]
+Mantener IG_API_VERSION vigente compatible con la API (el valor previo de la web era v26.0). IG_USER_ID es opcional en este modo: omitir/eliminar si contiene un ID de Facebook anterior; el servidor descubre y comprueba la cuenta.
+Guardar y desplegar. El token se mantiene en el servidor Render; no se entrega al navegador ni se imprime en los logs.
+No cambiar las variables de correo, archivo documental o UIC CE.
+5. Abrir la web y desplazarse hasta el monitor de UIC COM. Debe mostrar la última publicación original, su imagen y su texto; las flechas recorren el contenido anterior y las fotos de una galería.
+6. Si la cuenta no es profesional o no está vinculada a la app, resolver primero la autorización en Meta con su administrador. Si Meta rechaza la credencial, revisar permisos y vigencia. El token puede vencer/revocarse; renovar antes del vencimiento y actualizarlo en Render. Esta revisión no realiza renovación automática.
+Conserva compatibilidad con integración Facebook: IG_AUTH_MODE=facebook (predeterminado si no se define), con IG_USER_ID y un token de página adecuado. No mezclar token de Instagram Login con el host de Facebook.
+No se han probado las credenciales reales de UIC. Pruebas de integración con respuestas simuladas, 416 publicaciones y paginación, sin uso de contraseña como credencial de máquina.
+Referencias: https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/
+https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/

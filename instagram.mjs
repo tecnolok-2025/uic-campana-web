@@ -1,4 +1,4 @@
-const GRAPH='https://graph.facebook.com';
+const GRAPH_HOSTS={facebook:'https://graph.facebook.com',instagram:'https://graph.instagram.com'};
 const safeUrl=(x)=>{try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password&&!u.searchParams.has('access_token')?u.href:''}catch{return ''}};
 const permalink=x=>{try{const u=new URL(x);return u.protocol==='https:'&&['instagram.com','www.instagram.com'].includes(u.hostname)&&/^\/(p|reel|tv)\//.test(u.pathname)?u.origin+u.pathname:''}catch{return ''}};
 const toDate=x=>{const t=Date.parse(x);if(!Number.isFinite(t))return '';return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t))};
@@ -18,6 +18,8 @@ class SyncError extends Error {
 }
 export function createInstagram({env=process.env,fetcher=fetch,clock=Date.now,logger=console}={}){
  const version=env.IG_API_VERSION||'v26.0';
+ const mode=String(env.IG_AUTH_MODE||'facebook').trim().toLowerCase();
+ const GRAPH=GRAPH_HOSTS[mode];
  const expected=String(env.IG_EXPECTED_USERNAME||'uic_campana').toLowerCase();
  const id=String(env.IG_USER_ID||'').trim();
  const token=String(env.IG_ACCESS_TOKEN||'').trim();
@@ -48,11 +50,12 @@ export function createInstagram({env=process.env,fetcher=fetch,clock=Date.now,lo
   return after;
  }
  async function sync(){
-  if(!token||!id)return {status:'pending',items:[],message:'Falta el acceso de lectura de la cuenta oficial de Instagram.'};
-  if(!/^\d+$/.test(id)||!/^v\d+\.\d+$/.test(version))throw new SyncError('configuration');
-  const user=await graph(id,{fields:'id,username,media_count'});
-  if(String(user.username||'').toLowerCase()!==expected||String(user.id||'')!==id)throw new SyncError('identity');
-  const path=id+'/media',items=[],seen=new Set(),cursors=new Set();let after='',pages=0,unrecognized=0;
+  if(!token||(mode==='facebook'&&!id))return {status:'pending',items:[],message:'Falta el acceso de lectura de la cuenta oficial de Instagram.'};
+  if(!GRAPH||(id&&!/^\d+$/.test(id))||!/^v\d+\.\d+$/.test(version))throw new SyncError('configuration');
+  const user=await graph(mode==='instagram'?'me':id,{fields:mode==='instagram'?'user_id,username,media_count':'id,username,media_count'});
+  const accountId=String(mode==='instagram'?(user.user_id||user.id||''):(user.id||''));
+  if(String(user.username||'').toLowerCase()!==expected||!/^\d+$/.test(accountId)||(id&&id!==accountId&&!(mode==='instagram'&&id===String(user.id||''))))throw new SyncError('identity');
+  const path=accountId+'/media',items=[],seen=new Set(),cursors=new Set();let after='',pages=0,unrecognized=0;
   do{
    if(++pages>200||cursors.has(after))throw new SyncError('transient');
    cursors.add(after);

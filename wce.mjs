@@ -33,7 +33,7 @@ export function cePage(env=process.env,agent=''){
 <section class="panel windows-panel"><span class="symbol" aria-hidden="true">▦</span><h2>Windows · aplicación instalable</h2><p>Para computadoras con Windows. Funciona con almacenamiento local y licenciamiento por dispositivo.</p><p><strong>No compatible con celulares.</strong></p>${button(links.windows,'/acceso-wce/windows','Descargar para Windows')}</section>
 <section class="panel mobile-panel"><span class="symbol" aria-hidden="true">▯</span><h2>Celular y tablet · UIC CE Universal</h2><p>Para iPhone, iPad y Android. También accesible desde el navegador de una computadora. No requiere descargar un archivo .exe.</p><p>Abrí el acceso desde Safari o Chrome y seguí las instrucciones de instalación de la aplicación.</p>${button(links.mobile,'/acceso-wce/celular','Abrir UIC CE Universal')}</section>
 </div><section class="help"><h2>Licencia y asistencia</h2><p>Las modalidades mantienen su propio licenciamiento. Para solicitar ayuda, comunicate con <a href="/#/contacto">Secretaría UIC</a>.</p></section>
-<footer>Unión Industrial de Campana · Web V0.3.0</footer></main></body></html>`;
+<footer>Unión Industrial de Campana · Web V0.3.1</footer></main></body></html>`;
 }
 export function handleWce(req,res,env=process.env,path='/acceso-wce'){
  if(path==='/acceso-wce'){

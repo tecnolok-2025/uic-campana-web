@@ -1,15 +1,23 @@
-# UIC Web — V0.3.0
+# UIC Web — V0.3.1
 
 Página web institucional de la Unión Industrial de Campana.
 Actualización editorial y técnica: 31 de diciembre de 2026.
 
-## Actualización V0.3.0
+## Monitor UIC COM — V0.3.1
+
+- Monitor de solo lectura integrado en la portada; imagen completa, flechas, contador y descripción desplazable.
+- Consulta al hacerse visible, sin polling. Primera consulta posicionada en la publicación más reciente.
+- Acceso directo vía Instagram Login profesional (IG_AUTH_MODE=instagram), token privado en Render e identificación de @uic_campana; se conserva el modo Facebook anterior.
+- Pendiente de autorización real en Meta; no se guardan contraseñas.
+- Los accesos UIC COM del menú llevan al monitor en la portada.
+
+## Actualización editorial V0.3.0
 
 - Se incorporó **UIC y RED SUMMA – Plan de Acción 2027**, publicada el 30/12/2026 en el portal institucional original (ID 16537). Incluye texto completo, formato editorial y fotografía original de 1000 × 600, conservada localmente.
 - Las publicaciones se conservan en orden cronológico inverso, con la más reciente al comienzo.
 - Catálogo: 906 publicaciones (702 del respaldo y 204 del portal oficial); 164 corresponden a 2026.
 - Comparación realizada el 31/12/2026 contra las 20 noticias visibles en la portada y las 10 del RSS oficial.
-- Revisión V0.3.0 unificada en interfaz, pie, selector UIC CE, servidor, package.json y esta documentación.
+- Revisión V0.3.1 unificada en interfaz, pie, selector UIC CE, servidor, package.json y esta documentación.
 
 ## Archivo documental e infraestructura
 
@@ -21,7 +29,7 @@ Actualización editorial y técnica: 31 de diciembre de 2026.
 
 ## Instalación del parche
 
-Aplicar sobre la V0.2.11 desplegada. Extraer una vez el ZIP y subir el contenido de su carpeta raíz a la rama `main`, respetando las subcarpetas `media/` y `tests/`. No subir el ZIP ni eliminar archivos existentes. No usar GitHub Desktop. Confirmar el nuevo deploy en Render. Preservar las variables y credenciales actuales.
+Aplicar sobre la V0.3.0 desplegada. Extraer una vez el ZIP y subir el contenido de su carpeta raíz a la rama `main`, respetando la subcarpeta `tests/`. No subir el ZIP ni eliminar archivos existentes. No usar GitHub Desktop. Confirmar el nuevo deploy en Render. Preservar las variables y credenciales actuales.
 
 Sitio de revisión: https://uic-campana-web.onrender.com
 Portal original de referencia: https://uic-campana.com.ar/

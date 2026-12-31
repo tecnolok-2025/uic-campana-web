@@ -1,8 +1,8 @@
-# UIC Web V0.3.0 — parche editorial y de revisión
-Aplicar exclusivamente sobre la V0.2.11 ya desplegada en la rama main del repositorio tecnolok-2025/uic-campana-web.
-Extraer este ZIP y subir su CONTENIDO mediante Add file > Upload files. No subir el ZIP ni su carpeta contenedora. No usar GitHub Desktop.
-Preservar las carpetas existentes. Incorporar media/0328.png y los archivos de esta entrega en sus respectivas ubicaciones. No eliminar PDFs ni lotes existentes.
-Cambios: nueva publicación UIC y RED SUMMA – Plan de Acción 2027 (30/12/2026), imagen original local de 1000 × 600, catálogo de 906 publicaciones en orden inverso, manifiesto actualizado, README y revisión V0.3.0 unificados. Las funcionalidades de V0.2.11 se conservan. No modificar las variables ya configuradas.
+# UIC Web V0.3.1 — monitor UIC COM
+Aplicar sobre V0.3.0 en la rama main de tecnolok-2025/uic-campana-web.
+Extraer y subir el CONTENIDO de la carpeta raíz; conservar archivos y variables existentes. No usar GitHub Desktop.
+No borrar ni reemplazar documentos, imágenes ni lotes de archivo; este parche solo modifica código y documentación.
+Novedad: monitor de Instagram de solo lectura integrado, con imagen completa, flechas, contador y texto desplazable; consulta al hacerse visible y sin polling. Para activar Instagram, ver ACTIVAR_INSTAGRAM.txt.
 Configuración: Render > uic-campana-web > Environment. No publicar secretos en GitHub. Preservar variables actuales. No aplicar archivos .env con credenciales de ejemplo.
 - UIC_CE_MOBILE_URL: dirección HTTPS de UIC CE Universal; se usa la dirección histórica https://uic-ce-universal.uic-ce.workers.dev/ si no se configura. Confirmar funcionamiento y revisión publicada antes de comunicarlo a socios. Dejar explícitamente vacía para deshabilitar. UIC_WCE_URL se admite como configuración heredada si no se define UIC_CE_MOBILE_URL.
 - UIC_CE_WINDOWS_URL: URL HTTPS pública del instalador Windows definitivo. No se incluye el ejecutable 1.4.5 en la web por ahora; la revisión 1.5.0 requiere verificar un instalador compilado. Sin enlace, la página muestra publicación pendiente. No configurar el gateway como enlace de usuario.

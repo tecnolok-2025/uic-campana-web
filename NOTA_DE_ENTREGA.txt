@@ -1,10 +1,7 @@
-UIC Web — V0.3.0 — 31/12/2026
-Parche incremental sobre V0.2.11.
-Nueva nota: UIC y RED SUMMA – Plan de Acción 2027 (30/12/2026), ID 16537.
-Fuente: https://uic-campana.com.ar/uic-y-red-summa-plan-de-accion-2027/
-Comparación: portada (20 publicaciones) y RSS oficial (10 publicaciones), 31/12/2026. Una publicación faltante; las demás ya estaban.
-Imagen original local 1000 × 600; sin PDF vinculado en la nueva nota.
-906 publicaciones; 164 del año 2026. Se mantiene íntegro el archivo de 444 PDF inventariados, 440 disponibles.
-Validación: 30/30 pruebas, build de 407 archivos institucionales y 371 copias de consulta, HTTP local de portada, imagen, selector UIC CE, /healthz y PDF.
-No se alteraron Contacto, Beneficios UIC, Instagram, la lógica de tráfico ni variables de entorno. No se verificaron envío real ni enlaces externos de aplicaciones. No se desplegó en producción ni se realizó prueba visual de navegador.
-Instalación: ver LEEME_INSTALACION.txt.
+UIC Web V0.3.1 — monitor UIC COM de solo lectura
+Parche incremental sobre V0.3.0. No modifica publicaciones, imágenes institucionales, documentos ni demás servicios.
+Monitor en la portada: imagen superior sin recortes, flechas, contador, galería, texto desplazable debajo, ampliación de imágenes y botón compacto de reconsulta. No incluye enlaces al perfil, ni a publicaciones, ni botón de pantalla separada. Enlaces de menú llevan al mismo monitor.
+Consulta al hacerse visible y a demanda; sin polling. Compatibilidad con Instagram Login profesional y modo Facebook anterior.
+Pruebas locales: 34 pruebas superadas incluyendo simulaciones de 416 publicaciones y paginación. Conexión real pendiente de token autorizado de la UIC.
+Ver ACTIVAR_INSTAGRAM.txt y LEEME_INSTALACION.txt.
+Build verificado: 407 archivos institucionales y 371 copias de consulta. HTTP local correcto, respuesta sin autorización pendiente. La prueba visual en navegador no pudo ejecutarse porque el binario local de Chromium no estaba disponible.

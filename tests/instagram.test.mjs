@@ -42,3 +42,17 @@ test('carrusel, portada de reel, título y enlace original',async()=>{
  const m=mock([{...posts[0],media_type:'CAROUSEL_ALBUM',children:{data:[{id:'a',media_type:'IMAGE',media_url:'https://cdn.example.com/a.jpg'},{id:'b',media_type:'VIDEO',thumbnail_url:'https://cdn.example.com/b.jpg'}]}}]);
  const c=createInstagram({env,fetcher:m.fetcher,logger});const x=(await c.get()).items[0];assert.equal(x.media.length,2);assert.equal(x.media[1].type,'VIDEO');assert.equal(x.media[1].imageUrl,'https://cdn.example.com/b.jpg');assert.equal(x.links[0].url,posts[0].permalink);
 });
+test('Instagram Login directo descubre la cuenta por token sin ID de Facebook',async()=>{
+ const requests=[];
+ const c=createInstagram({env:{IG_AUTH_MODE:'instagram',IG_ACCESS_TOKEN:'secret-instagram-token',IG_EXPECTED_USERNAME:'uic_campana'},logger,fetcher:async(u,opts)=>{
+  requests.push(u.pathname);assert.equal(u.origin,'https://graph.instagram.com');assert.equal(opts.headers.Authorization,'Bearer secret-instagram-token');assert.equal(u.searchParams.has('access_token'),false);
+  if(u.pathname.endsWith('/me'))return json({id:'333',user_id:'222',username:'uic_campana',media_count:2});
+  assert.equal(u.pathname,'/v26.0/222/media');
+  return u.searchParams.has('after')?json({data:[posts[1]]}):json({data:[posts[0]],paging:{next:'https://graph.instagram.com/v26.0/222/media?after=next&access_token=secret-instagram-token'}});
+ }});
+ const r=await c.get();assert.equal(r.status,'live');assert.equal(r.complete,true);assert.equal(r.items[0].id,'2');assert.equal(requests.length,3);assert.doesNotMatch(JSON.stringify(r),/secret-instagram-token/);
+});
+test('Instagram Login directo rechaza otra cuenta sin descargar publicaciones',async()=>{
+ let calls=0;const c=createInstagram({env:{IG_AUTH_MODE:'instagram',IG_ACCESS_TOKEN:'secret-test'},logger,fetcher:async()=>{calls++;return json({user_id:'222',username:'otra_cuenta'})}});
+ assert.equal((await c.get()).status,'unavailable');assert.equal(calls,1);
+});
